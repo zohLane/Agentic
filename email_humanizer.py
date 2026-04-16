@@ -84,7 +84,7 @@ logger.info("All LangChain components imported")
 logger.info("Initializing the LLM (OpenAI GPT)...")
 
 llm = ChatOpenAI(
-    model="gpt-4.1-mini",
+    model="gpt-5.4-pro",
     temperature=0.7,
     verbose=True,
 )
@@ -125,7 +125,8 @@ Return ONLY the email, nothing else.""",
     response = llm.invoke(formatted_prompt)
 
     logger.info("[Tool: draft_email] Draft created successfully!")
-    return response.content
+    content = response.content
+    return content if isinstance(content, str) else "".join(str(c) for c in content) if isinstance(content, list) else str(content)
 
 
 @tool
@@ -166,7 +167,11 @@ Return ONLY the humanized email, nothing else.""",
     response = llm.invoke(formatted_prompt)
 
     logger.info("[Tool: humanize_email] Email humanized successfully!")
-    return response.content
+    
+    #return response.content
+    
+    content = response.content
+    return content if isinstance(content, str) else "".join(str(c) for c in content) if isinstance(content, list) else str(content)
 
 
 tools = [draft_email, humanize_email]
